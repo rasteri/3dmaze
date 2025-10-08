@@ -4,9 +4,77 @@
 #include <time.h>
 #include "mazedlg.h"
 #include <assert.h>
+#include <windef.h>
 
 MazeView vw;
 MazeSolution sol;
+
+// Plays a specified MIDI file by using MCI_OPEN and MCI_PLAY. Returns 
+// as soon as playback begins. The window procedure function for the 
+// specified window will be notified when playback is complete. 
+// Returns 0L on success; otherwise, it returns an MCI error code.
+
+
+
+
+
+DWORD playMIDIFile(HWND hWndNotify, LPWSTR lpszMIDIFileName)
+{
+    UINT wDeviceID;
+    DWORD dwReturn;
+    MCI_OPEN_PARMS mciOpenParms;
+    MCI_PLAY_PARMS mciPlayParms;
+    MCI_STATUS_PARMS mciStatusParms;
+    MCI_SEQ_SET_PARMS mciSeqSetParms;
+
+    // Open the device by specifying the device and filename.
+    // MCI will attempt to choose the MIDI mapper as the output port.
+    mciOpenParms.lpstrDeviceType = L"sequencer";
+    mciOpenParms.lpstrElementName = lpszMIDIFileName;
+    if (dwReturn = mciSendCommand(NULL, MCI_OPEN,
+        MCI_OPEN_TYPE | MCI_OPEN_ELEMENT,
+        (DWORD)(LPVOID)&mciOpenParms))
+    {
+        // Failed to open device. Don't close it; just return error.
+        return (dwReturn);
+    }
+
+    // The device opened successfully; get the device ID.
+    wDeviceID = mciOpenParms.wDeviceID;
+
+    // Check if the output port is the MIDI mapper.
+    mciStatusParms.dwItem = MCI_SEQ_STATUS_PORT;
+    if (dwReturn = mciSendCommand(wDeviceID, MCI_STATUS,
+        MCI_STATUS_ITEM, (DWORD)(LPVOID)&mciStatusParms))
+    {
+        mciSendCommand(wDeviceID, MCI_CLOSE, 0, NULL);
+        return (dwReturn);
+    }
+
+    // The output port is not the MIDI mapper. 
+    // Ask if the user wants to continue.
+    //if (LOWORD(mciStatusParms.dwReturn) != MIDI_MAPPER)
+    //{
+    //        // User does not want to continue. Not an error;
+    //        // just close the device and return.
+    //        mciSendCommand(wDeviceID, MCI_CLOSE, 0, NULL);
+    //        return (0L);
+    //}
+
+    // Begin playback. The window procedure function for the parent 
+    // window will be notified with an MM_MCINOTIFY message when 
+    // playback is complete. At this time, the window procedure closes 
+    // the device.
+    mciPlayParms.dwCallback = hWndNotify;
+    if (dwReturn = mciSendCommand(wDeviceID, MCI_PLAY, MCI_NOTIFY,
+        (DWORD)(LPVOID)&mciPlayParms))
+    {
+        mciSendCommand(wDeviceID, MCI_CLOSE, 0, NULL);
+        return (dwReturn);
+    }
+
+    return (0L);
+}
 
 MazeOptions maze_options =
 {
@@ -14,8 +82,8 @@ MazeOptions maze_options =
     RENDER_FLAT,    // render mode (WALLS)
     RENDER_FLAT,    // render mode (FLOOR)
     RENDER_FLAT,    // render mode (CEILING)
-    FALSE,           // frame_count
-    FALSE,          // top_view
+    TRUE,           // frame_count
+    TRUE,          // top_view
     TRUE,           // eye_view
     FALSE,          // single_step
     FALSE,          // all_alpha
@@ -64,6 +132,7 @@ TEX_RES gTexResObject[NUM_OBJECT_TEXTURES] = {
     {TEX_A8,  IDB_AD},
     {TEX_BMP, IDB_COVER}
 };
+
 SSContext gssc;
 
 void maze_Init( void *data );
@@ -73,7 +142,7 @@ enum {
     TIMER_START = 0,
     TIMER_STOP
 };
-
+void DrawGun();
 void Draw(void)
 {
     GLbitfield mask;
@@ -108,6 +177,8 @@ void Draw(void)
         DrawTopView(&vw);
     }
     
+    DrawGun();
+
     glFlush();
 }
 
@@ -315,11 +386,13 @@ void NewMaze(void)
 
 static MazeGoal *found_goal = NULL;
 static int rot_step;
+static POINT StartPoint = { 640, 400 };
 
 void Step(void *data)
 {
     int i;
     MazeGoal *goal;
+    POINT p;
 
     switch(solve_state)
     {
@@ -336,7 +409,7 @@ void Step(void *data)
             UpdateRatPosition(&rats[i]);
         }
         
-        goal = SolveMazeStep(&vw, &sol);
+        /*goal = SolveMazeStep(&vw, &sol);
         if (goal == &maze_goals[GOAL_END])
         {
             solve_state = SST_MAZE_SHRINK;
@@ -346,7 +419,35 @@ void Step(void *data)
             solve_state = SST_ROTATE;
             found_goal = goal;
             rot_step = 0;
+        }*/
+
+        if (GetAsyncKeyState('W') & 0x8000) {
+            vw.pos.x += FxMulDiv(FaCos(vw.ang), MAZE_CELL_SIZE, 18);
+            vw.pos.y += FxMulDiv(FaSin(vw.ang), MAZE_CELL_SIZE, 18);
         }
+
+        if (GetAsyncKeyState('S') & 0x8000) {
+            vw.pos.x -= FxMulDiv(FaCos(vw.ang), MAZE_CELL_SIZE, 18);
+            vw.pos.y -= FxMulDiv(FaSin(vw.ang), MAZE_CELL_SIZE, 18);
+        }
+
+        if (GetAsyncKeyState('A') & 0x8000) {
+            vw.pos.x += FxMulDiv(FaCos(vw.ang - FaDeg(90)), MAZE_CELL_SIZE, 18);
+            vw.pos.y += FxMulDiv(FaSin(vw.ang - FaDeg(90)), MAZE_CELL_SIZE, 18);
+        }
+
+        if (GetAsyncKeyState('D') & 0x8000) {
+            vw.pos.x += FxMulDiv(FaCos(vw.ang + FaDeg(90)), MAZE_CELL_SIZE, 18);
+            vw.pos.y += FxMulDiv(FaSin(vw.ang + FaDeg(90)), MAZE_CELL_SIZE, 18);
+        }
+
+        if (GetCursorPos(&p))
+        {
+            double xdelta = p.x - StartPoint.x;
+            vw.ang += xdelta * 0.001;
+            SetCursorPos(StartPoint.x, StartPoint.y);
+        }
+
         break;
 
     case SST_MAZE_GROW:
@@ -527,8 +628,10 @@ LoadTextures(void)
     TEXTURE *pTex = all_textures;
     TEX_ENV *pTexEnv = gTexEnv;
     TEX_RES *pTexRes;
+    char buf[256];
+    int x = 0;
 
-    assert( (NUM_SURFACES + NUM_OBJECT_TEXTURES) == NUM_TEXTURES );
+    //assert( (NUM_SURFACES + NUM_OBJECT_TEXTURES) == NUM_TEXTURES );
 
     // load surface textures (wall, floor, ceiling)
 
@@ -573,6 +676,24 @@ LoadTextures(void)
     pTexRes = gTexResObject;
     for( i = 0; i < NUM_OBJECT_TEXTURES; i++, pTex++, pTexEnv++, pTexRes++ ) {
         if( ss_LoadTextureResource( pTexRes, pTex ) )
+            pTexEnv->pTex = pTex;
+        else
+            pTexEnv->pTex = NULL;
+
+        pTexEnv->bTransp = FALSE;
+
+        // For now we don't do palrot's on any of the object textures
+        pTexEnv->bPalRot = FALSE;
+        // No repetition
+        pTexEnv->texRep.x = pTexEnv->texRep.y = 1;
+    }
+
+    // load andy's textures
+    for (x = 0; x < 6; x++, pTex++, pTexEnv++, pTexRes++) {
+
+        sprintf(buf, "%d.bgra", x);
+
+        if (andy_LoadTextureFile(buf, pTex))
             pTexEnv->pTex = pTex;
         else
             pTexEnv->pTex = NULL;
@@ -745,6 +866,8 @@ ss_Init( void )
         pFloater->bMotion = FALSE;
         pFloater->ChildSizeFunc = SetFloaterInfo;
     }
+
+    playMIDIFile(GetActiveWindow(), L"3dmaze.mid");
 
     return &gssc;
 }

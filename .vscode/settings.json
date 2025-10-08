@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "GLMAZE.C": "cpp",
+        "SSMAZE.C": "cpp",
+        "MCIAPP.C": "cpp"
+    }
+}

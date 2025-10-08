@@ -29,6 +29,7 @@ sscommon.lib: \
 		fastdib.obj \
 		scrnsave.obj \
 		ssinit.obj \
+		ssbgra.obj \
 		sswindow.obj \
 		sswproc.obj \
 		ssutil.obj \

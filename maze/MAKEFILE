@@ -30,5 +30,5 @@ ssmaze.scr: \
     maze.res\
 	..\common\sscommon.lib
 	$(link) $(linkdebug) $(savlflags) -machine:$(CPU) -out:$*.scr $** \
-					$(guilibs) opengl32.lib glu32.lib glaux.lib \
+					$(guilibs) opengl32.lib glu32.lib glaux.lib winmm.lib \
 					scrnsave.lib comdlg32.lib comctl32.lib 
