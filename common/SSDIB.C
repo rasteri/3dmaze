@@ -118,7 +118,7 @@ BOOL ss_DIBImageLoad(PVOID pv, TEXTURE *ptex)
     BITMAPFILEHEADER *pbmf;         // Ptr to file header
     BITMAPINFOHEADER UNALIGNED *pbmihFile;
     BITMAPCOREHEADER UNALIGNED *pbmchFile; // Ptr to file's core header (if it exists)
-    PVOID            pvBits = NULL;    // Ptr to bitmap bits in file
+    PVOID            pvBits;    // Ptr to bitmap bits in file
     PBYTE            pjBitsRGB;     // Ptr to 24BPP RGB image in DIB section
     PBYTE            pjTKBits = (PBYTE) NULL;   // Ptr to final TK image bits
     PBYTE            pjSrc;         // Ptr to image file used for conversion

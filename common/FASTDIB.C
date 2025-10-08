@@ -252,21 +252,21 @@ GetCompatibleDIBInfo(HBITMAP hbm, PVOID *ppvBase, LONG *plStride)
         // scanlines, adjust the bmWidthBytes value.
 
         {
-            /*OSVERSIONINFO osvi;
+            OSVERSIONINFO osvi;
 
             osvi.dwOSVersionInfoSize = sizeof(osvi);
             if (GetVersionEx(&osvi))
             {
                 if ( osvi.dwPlatformId == VER_PLATFORM_WIN32_NT )
-                {*/
+                {
                     ds.dsBm.bmWidthBytes = (ds.dsBm.bmWidthBytes + 3) & ~3;
-                /* }
+                }
             }
             else
             {
                 SS_DBGPRINT1("GetCompatibleDIBInfo: GetVersionEx failed with %d\n", GetLastError());
                 return bRet;
-            }*/
+            }
         }
 
         //

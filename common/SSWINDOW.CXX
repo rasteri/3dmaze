@@ -18,12 +18,12 @@ static void (__stdcall *glAddSwapHintRect)(GLint, GLint, GLint, GLint);
 
 // externs from ssinit.cxx
 extern void *gDataPtr;
-extern SSRESHAPEPROC gReshapeFunc;
-extern SSREPAINTPROC gRepaintFunc;
-extern SSUPDATEPROC gUpdateFunc;
-extern SSINITPROC gInitFunc;
-extern SSFINISHPROC gFinishFunc;
-extern SSFLOATERBOUNCEPROC gFloaterBounceFunc;
+extern void (*gReshapeFunc)(int, int, void *);
+extern void (*gRepaintFunc)( LPRECT, void *);
+extern void (*gUpdateFunc)( void *);
+extern void (*gInitFunc)( void *);
+extern void (*gFinishFunc)( void *);
+extern void (*gFloaterBounceFunc)( void *);  
 
 // forwards
 static void GetWindowSize( HWND hwnd, ISIZE *pSize );
@@ -267,7 +267,7 @@ SSW::RemoveChild( PSSW psswChild )
         return FALSE;
     }
    
-    PSSW psswPrev = NULL;
+    PSSW psswPrev;
     PSSW pssw = psswChildren;
 
     while( pssw != NULL ) {

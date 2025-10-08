@@ -66,7 +66,7 @@ TEX_RES gTexResObject[NUM_OBJECT_TEXTURES] = {
 };
 SSContext gssc;
 
-CALLBACK maze_Init( void *data );
+void maze_Init( void *data );
 void RotateTexturePalettes( TEX_ENV *pTexEnv, int count, int iRot );
 
 enum {
@@ -316,7 +316,7 @@ void NewMaze(void)
 static MazeGoal *found_goal = NULL;
 static int rot_step;
 
-CALLBACK Step(void *data)
+void Step(void *data)
 {
     int i;
     MazeGoal *goal;
@@ -430,7 +430,7 @@ void UpdateModes(void)
 *
 \**************************************************************************/
 
-CALLBACK
+void 
 Reshape(int width, int height, void *data )
 {
     gfAspect = height == 0 ? 1.0f: (float) width / (float) height;
@@ -681,7 +681,7 @@ InitStretchInfo( STRETCH_INFO *pStretch )
 \**************************************************************************/
 
 
-CALLBACK
+static void 
 SetFloaterInfo( ISIZE *pParentSize, CHILD_INFO *pChild )
 {
     float hdtvAspect = 9.0f / 16.0f;
@@ -755,7 +755,7 @@ ss_Init( void )
 * Initializes OpenGL state
 *
 \**************************************************************************/
-CALLBACK
+void
 maze_Init( void *data )
 {
     float fv4[4];

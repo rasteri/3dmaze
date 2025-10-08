@@ -23,12 +23,12 @@
 void     *gDataPtr = NULL; // data ptr used with callbacks
 
 // function protos
-SSRESHAPEPROC gReshapeFunc = NULL;
-SSREPAINTPROC gRepaintFunc = NULL;
-SSUPDATEPROC gUpdateFunc = NULL;
-SSINITPROC gInitFunc = NULL;
-SSFINISHPROC gFinishFunc = NULL;
-SSFLOATERBOUNCEPROC gFloaterBounceFunc = NULL;
+void (*gReshapeFunc)(int, int, void *)      = NULL;
+void (*gRepaintFunc)(LPRECT, void *)      = NULL;
+void (*gUpdateFunc)( void *)           = NULL;
+void (*gInitFunc)( void *)             = NULL;
+void (*gFinishFunc)( void *)           = NULL;
+void (*gFloaterBounceFunc)( void *)      = NULL;
 
 // Debug stuff
 #if DBG

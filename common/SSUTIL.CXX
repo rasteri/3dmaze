@@ -307,8 +307,8 @@ ss_fOnGL11( void )
 void 
 ss_QueryOSVersion( void )
 {
-    /*gosvi.dwOSVersionInfoSize = sizeof(gosvi);
-    GetVersionEx(&gosvi);*/
+    gosvi.dwOSVersionInfoSize = sizeof(gosvi);
+    GetVersionEx(&gosvi);
 }
 
 /******************************Public*Routine******************************\
@@ -321,7 +321,7 @@ ss_QueryOSVersion( void )
 BOOL 
 ss_fOnNT35( void )
 {
-    /*static fOnNT35;
+    static fOnNT35;
     static bInited = FALSE;
 
     if( !bInited ) {
@@ -333,8 +333,8 @@ ss_fOnNT35( void )
             (gosvi.dwMajorVersion == 3 && gosvi.dwMinorVersion <= 51)
         );
         bInited = TRUE;
-    }*/
-    return FALSE;
+    }
+    return fOnNT35;
 }
 
 /******************************Public*Routine******************************\
@@ -347,7 +347,7 @@ ss_fOnNT35( void )
 BOOL 
 ss_fOnWin95( void )
 {
-    /*static fOnWin95;
+    static fOnWin95;
     static bInited = FALSE;
 
     if( !bInited ) {
@@ -355,8 +355,8 @@ ss_fOnWin95( void )
             ss_QueryOSVersion();
         fOnWin95 = ( gosvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS );
         bInited = TRUE;
-    }*/
-    return FALSE;
+    }
+    return fOnWin95;
 }
 
 /******************************Public*Routine******************************\

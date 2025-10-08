@@ -13,7 +13,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <malloc.h>
-#include <GL/GLU.h>
 #include "ssintrnl.hxx"
 #include "dlgdraw.hxx"
 

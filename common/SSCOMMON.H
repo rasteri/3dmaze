@@ -11,7 +11,7 @@
 #define __sscommon_h__
 
 #include <GL\gl.h>
-#include "glaux.h"
+#include <GL\glaux.h>
 #include <assert.h>
 #include "matname.h"  // material names
 

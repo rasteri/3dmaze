@@ -55,6 +55,6 @@ private:
 };
 
 // Generic ss window proc
-extern LRESULT CALLBACK  SS_ScreenSaverProc(HWND, UINT, WPARAM, LPARAM);
+extern LONG SS_ScreenSaverProc(HWND, UINT, WPARAM, LPARAM);
 
 #endif // __sswproc_hxx__

@@ -98,7 +98,7 @@ static INT gaiStaticIndex[] = {
     COLOR_INFOBK
     };
 
-#define RESTORE_FROM_REGISTRY   0
+#define RESTORE_FROM_REGISTRY   1
 #if RESTORE_FROM_REGISTRY
 // Registry names for the system colors.
 static CHAR *gaszSysClrNames[] = {

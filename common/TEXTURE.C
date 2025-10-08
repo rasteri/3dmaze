@@ -169,7 +169,7 @@ ss_LoadTextureResource( TEX_RES *pTexRes, TEXTURE *pTex )
     HRSRC hr;
     HGLOBAL hg;
     LPVOID pv;
-    LPCTSTR lpType = NULL;
+    LPCTSTR lpType;
     BOOL fLoaded = FALSE;
 
     ghmodule = GetModuleHandle(NULL);

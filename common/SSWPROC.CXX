@@ -27,7 +27,7 @@
 // forward declarations of internal functions
 
 static void ss_TimerProc();
-LRESULT CALLBACK SS_ScreenSaverProc(HWND, UINT, WPARAM, LPARAM);
+LONG SS_ScreenSaverProc(HWND, UINT, WPARAM, LPARAM);
 
 LONG 
 FullScreenPaletteManageProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -46,7 +46,7 @@ static void ssw_DeletePalette( PSSW pssw );
 * Unhandled msgs are sent to DefScreenSaverProc
 \**************************************************************************/
 
-LRESULT CALLBACK
+LONG 
 ScreenSaverProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
     static BOOL bInited = FALSE;
@@ -301,7 +301,7 @@ ScreenSaverProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
 * Unhandled msgs are sent to DefWindowProc
 \**************************************************************************/
 
-LRESULT CALLBACK
+LONG 
 SS_ScreenSaverProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
     HDC hdc;
@@ -931,9 +931,7 @@ SSW_TABLE::Remove( HWND hwnd )
 
     // Locate the hwnd/pssw pair
 
-    int count = 0;
-
-    for( count = 0 ; count < nEntries ; count++, pEntry++ ) {
+    for( int count = 0 ; count < nEntries ; count++, pEntry++ ) {
         if( pEntry->hwnd == hwnd )
             break;
     }

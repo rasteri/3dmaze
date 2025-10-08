@@ -252,7 +252,7 @@ Clear( int width, int height, int size )
             // Scan up and down from x,y, looking at the array linearly
 
             int up, down;
-            BOOL searchUp = FALSE;
+            BOOL searchUp;
 
             up = down = i;
 

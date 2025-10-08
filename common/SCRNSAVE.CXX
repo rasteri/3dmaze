@@ -123,7 +123,8 @@ WinMainN( HINSTANCE hInst, HINSTANCE hPrev, LPTSTR szCmdLine, int nCmdShow )
    hMainInstance = hInst;
 
    osvi.dwOSVersionInfoSize = sizeof(osvi);
-   fOnWin95 = FALSE; //(GetVersionEx(&osvi) && osvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS);
+   fOnWin95 = (GetVersionEx(&osvi) &&
+                osvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS);
 
    _try
    {
@@ -284,7 +285,7 @@ DefScreenSaverProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 LRESULT WINAPI
 RealScreenSaverProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 {
-/*   switch (uMsg)
+   switch( uMsg )
    {
       case WM_CREATE:
          // screen saver does not need the IME
@@ -366,7 +367,7 @@ RealScreenSaverProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
             SetCursor( NULL );
          break;
    }
-   */
+
    return ScreenSaverProc( hWnd, uMsg, wParam, lParam );
 }
 

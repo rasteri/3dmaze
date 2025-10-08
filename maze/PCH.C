@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <gl\gl.h>
 #include <gl\glu.h>
-#include "glaux.h"
+#include <gl\glaux.h>
 
 #include "sscommon.h"
 #include "maze_std.h"
